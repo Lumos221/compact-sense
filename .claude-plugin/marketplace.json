@@ -1,0 +1,11 @@
+{
+  "name": "compact-sense",
+  "owner": { "name": "Lumos" },
+  "plugins": [
+    {
+      "name": "compact-sense",
+      "source": ".",
+      "description": "Context-aware strategic compaction for Claude Code."
+    }
+  ]
+}
