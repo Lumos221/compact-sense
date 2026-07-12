@@ -2,7 +2,7 @@
 
 **Compact on purpose, not blind.**
 
-Claude Code auto-compacts near 83% of the context window: an arbitrary moment, a generic summary, no focus message. compact-sense watches the real context number (mechanically, zero token cost) and turns compaction into a deliberate act at a moment you choose, with focus preserved.
+Claude Code auto-compacts near **83%** of the context window: an arbitrary moment, a generic summary, no focus message. compact-sense watches the real context number (mechanically, zero token cost) and gets ahead of it: a nudge at **50%** to compact if you are at a natural boundary, a firmer one at **65%**, and if you sail past both, your saved focus note is re-injected right after the blind **~83%** compact fires. Compaction becomes a deliberate act at a moment you choose, with focus preserved. All three thresholds are configurable.
 
 ## What it does
 
