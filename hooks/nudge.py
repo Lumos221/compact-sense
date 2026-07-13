@@ -14,18 +14,18 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cslib
 
 NOTICE = (
-    "[compact-sense] Context window at %d%% (blind auto-compact fires near 83%%). "
-    "After handling this turn's request, invoke the compact-sense:boundary-check skill and judge whether "
-    "this turn ends at a phase boundary. At a boundary: write the focus snapshot to %s and end your reply "
-    "proposing /compact to the user with a drafted focus message. Mid-implementation: continue silently; "
-    "the next check comes at the urgent threshold."
+    "[compact-sense] Context window at %d%%: start heading for a stopping point. Not urgent yet (blind "
+    "auto-compact is still far, ~83%%, and a firmer check comes at 65%%), so you have room to wrap the "
+    "current thread up cleanly. Invoke the compact-sense:boundary-check skill, bring the thread to a clean "
+    "point, write the focus snapshot to %s, and end your reply proposing /compact with a drafted focus "
+    "message. Do not go silent: if you are mid-edit, finish that edit first, then propose."
 )
 
 URGENT = (
-    "[compact-sense] Context window at %d%% — blind auto-compact is near (~83%%). Finish only the immediate "
-    "step, write/update the focus snapshot at %s, and end your reply proposing /compact with a drafted focus "
-    "message (format: compact-sense:boundary-check skill). The nearest decent stopping point wins over a "
-    "perfect boundary."
+    "[compact-sense] Context window at %d%%: second checkpoint, and blind auto-compact is near (~83%%). "
+    "Stop at the nearest decent point now. Invoke compact-sense:boundary-check, wrap up, write or update the "
+    "focus snapshot at %s, and end your reply proposing /compact with a drafted focus message. A decent "
+    "stopping point beats a perfect one."
 )
 
 

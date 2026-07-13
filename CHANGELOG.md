@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0] — 2026-07-13
+### Changed
+- **No silent treatment at any threshold** (design fix). The 50% notice no longer tells the model to
+  "continue silently mid-implementation" — it now always prompts, calmly, to start heading for a clean
+  stopping point and propose `/compact` (there is still runway). The 65% urgent stays the firmer second
+  nudge and is the backstop for when no clean boundary appeared between 50 and 65, or the first nudge
+  slipped by. `nudge.py` messages and the `boundary-check` skill both updated to match.
+
 ## [0.1.0] — 2026-07-11
 
 Initial release.

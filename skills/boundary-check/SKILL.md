@@ -15,7 +15,7 @@ You are here because the context window crossed a threshold (the nudge line carr
 | Milestone or phase just completed | Yes |
 | Debugging trail closed, or an approach abandoned | Yes — dead-end reasoning is pure weight |
 | Switching to an unrelated task | Yes |
-| Mid-implementation, partial state in flight | Notice threshold: no, stay silent. Urgent threshold: reach the nearest decent stopping point, then propose |
+| Mid-implementation, partial state in flight | Never silent. Notice (50%): finish the current edit, then propose a wrap-up, no rush. Urgent (65%): reach the nearest decent stopping point, then propose |
 
 What survives a compact: files on disk, git state, memory files, CLAUDE.md, task lists. What dies: your reasoning, file contents you read, verbally stated nuances. Anything needed afterwards must be ON DISK before compacting — that is what the snapshot is for.
 
@@ -31,4 +31,4 @@ End your reply with one short paragraph: the current %, whether this is a bounda
 /compact <one sentence: what to focus on next + what must be kept>
 ```
 
-At the urgent threshold, always end with a proposal; a decent stopping point beats a perfect boundary. At the notice threshold, if it is genuinely mid-implementation, say nothing and continue — the urgent check will come.
+Both thresholds always end with a proposal. Never go silent. At the **notice** threshold (50%) you have runway: bring the current thread to a clean point, no rush, then propose. At the **urgent** threshold (65%) stop at the nearest decent point now; a decent stopping point beats a perfect one. Two nudges by design: the second is the backstop in case no clean boundary appeared between 50 and 65, or the first one slipped by.

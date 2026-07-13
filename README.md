@@ -7,7 +7,7 @@ Claude Code auto-compacts near **83%** of the context window: an arbitrary momen
 ## What it does
 
 - **Detects with the machine, not the model.** A thin statusline relay records the live `used_percentage` on every refresh. No tokens spent, no daemon, no resident memory.
-- **Speaks exactly twice.** At 50% it asks Claude to judge whether the current turn ends at a phase boundary and, if so, propose `/compact` with a drafted focus message. At 65% it insists on the nearest decent stopping point. Every other prompt: silence.
+- **Two active nudges, never silent.** At 50% it tells Claude to start heading for a clean stopping point and propose `/compact` with a drafted focus message, calmly, since there's still runway. At 65% it insists on the nearest decent stopping point now. The second nudge is the backstop for when no clean boundary appeared in between. Every other prompt: silence.
 - **Carries its own judgment.** A bundled `boundary-check` skill holds the decision table: compact after research, after a milestone, after a dead end; never mid-implementation. What survives a compact, what dies, and how to phrase the focus message.
 - **Saves you from the blind case.** Each nudge has Claude snapshot the current focus to disk. If the built-in auto-compact fires anyway (it cannot take a focus message), the snapshot is auto-injected right after, so the fresh context wakes up knowing what it was doing.
 - **Re-arms itself.** Once a compact drops usage back down, the thresholds reset for the next fill-up. No counters to clear, nothing to remember.
