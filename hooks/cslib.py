@@ -61,6 +61,17 @@ def thresholds():
     return _env("CS_NOTICE_PCT", 50), _env("CS_URGENT_PCT", 65)
 
 
+def autofire_pct():
+    """Claude Code's own blind auto-compact trigger, for message wording only.
+    ~83 by default; the user may lower it via CLAUDE_AUTOCOMPACT_PCT_OVERRIDE
+    (Claude Code's env var, verified present in CLI 2.1.206) — quote whatever
+    number is actually armed so the nudges never lie about the deadline."""
+    try:
+        return int(os.environ["CLAUDE_AUTOCOMPACT_PCT_OVERRIDE"])
+    except (KeyError, ValueError):
+        return 83
+
+
 def touch(path):
     open(path, "w").close()
 

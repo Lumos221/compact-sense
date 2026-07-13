@@ -14,18 +14,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cslib
 
 NOTICE = (
-    "[compact-sense] Context window at %d%%: start heading for a stopping point. Not urgent yet (blind "
-    "auto-compact is still far, ~83%%, and a firmer check comes at 65%%), so you have room to wrap the "
-    "current thread up cleanly. Invoke the compact-sense:boundary-check skill, bring the thread to a clean "
-    "point, write the focus snapshot to %s, and end your reply proposing /compact with a drafted focus "
-    "message. Do not go silent: if you are mid-edit, finish that edit first, then propose."
+    "[compact-sense] Context window at %d%% (blind auto-compact fires near %d%%). After handling this "
+    "turn's request: invoke the compact-sense:boundary-check skill, write the focus snapshot to %s, and "
+    "end your reply proposing /compact to the user with a drafted focus message, timed to the nearest "
+    "decent stopping point (mid-implementation: name that stopping point and propose compacting there). "
+    "Always end with the proposal."
 )
 
 URGENT = (
-    "[compact-sense] Context window at %d%%: second checkpoint, and blind auto-compact is near (~83%%). "
-    "Stop at the nearest decent point now. Invoke compact-sense:boundary-check, wrap up, write or update the "
-    "focus snapshot at %s, and end your reply proposing /compact with a drafted focus message. A decent "
-    "stopping point beats a perfect one."
+    "[compact-sense] Context window at %d%% — insurance nudge; blind auto-compact fires near %d%%. Stop "
+    "after the immediate step, write/update the focus snapshot at %s, and end your reply proposing "
+    "/compact now, with a drafted focus message (format: compact-sense:boundary-check skill)."
 )
 
 
@@ -50,10 +49,10 @@ def run(data):
     if pct >= urgent_t and not os.path.exists(s_urgent):
         cslib.touch(s_urgent)
         cslib.touch(s_notice)  # a straight jump past both must not double-speak
-        return URGENT % (round(pct), cslib.focus_path(sid))
+        return URGENT % (round(pct), cslib.autofire_pct(), cslib.focus_path(sid))
     if notice_t <= pct < urgent_t and not os.path.exists(s_notice):
         cslib.touch(s_notice)
-        return NOTICE % (round(pct), cslib.focus_path(sid))
+        return NOTICE % (round(pct), cslib.autofire_pct(), cslib.focus_path(sid))
     return None
 
 

@@ -27,6 +27,7 @@ class Base(unittest.TestCase):
         os.environ["CS_TMPDIR"] = self.tmp
         os.environ.pop("CS_NOTICE_PCT", None)
         os.environ.pop("CS_URGENT_PCT", None)
+        os.environ.pop("CLAUDE_AUTOCOMPACT_PCT_OVERRIDE", None)
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -73,14 +74,29 @@ class TestNudge(Base):
         self.assertIn("55%", out)
         self.assertIn("boundary-check", out)
         self.assertIn(cslib.focus_path("s1"), out)
+        # never-silent contract: the notice must demand a proposal, timed to a stop
+        self.assertIn("stopping point", out)
+        self.assertIn("Always end with the proposal", out)
+        self.assertNotIn("continue silently", out)
+        self.assertIn("83%", out)  # default auto-fire quoted
         self.assertIsNone(self._run(58))  # sentinel: silent
 
     def test_urgent_fires_once_after_notice(self):
         self._run(55)
         out = self._run(70)
         self.assertIn("70%", out)
-        self.assertIn("stopping point", out)
+        self.assertIn("insurance", out)
         self.assertIsNone(self._run(75))
+
+    def test_autofire_override_quoted_in_nudges(self):
+        os.environ["CLAUDE_AUTOCOMPACT_PCT_OVERRIDE"] = "80"
+        try:
+            out = self._run(55)
+            self.assertIn("80%", out)
+            out = self._run(70)
+            self.assertIn("80%", out)
+        finally:
+            os.environ.pop("CLAUDE_AUTOCOMPACT_PCT_OVERRIDE", None)
 
     def test_straight_jump_speaks_once(self):
         out = self._run(70)  # 30 -> 70 in one turn: urgent only, no double

@@ -2,12 +2,12 @@
 
 **Compact on purpose, not blind.**
 
-Claude Code auto-compacts near **83%** of the context window: an arbitrary moment, a generic summary, no focus message. compact-sense watches the real context number (mechanically, zero token cost) and gets ahead of it: a nudge at **50%** to compact if you are at a natural boundary, a firmer one at **65%**, and if you sail past both, your saved focus note is re-injected right after the blind **~83%** compact fires. Compaction becomes a deliberate act at a moment you choose, with focus preserved. All three thresholds are configurable.
+Claude Code auto-compacts near **83%** of the context window: an arbitrary moment, a generic summary, no focus message. compact-sense watches the real context number (mechanically, zero token cost) and gets ahead of it: a nudge at **50%** that proposes `/compact` at the nearest decent stopping point, an insurance nudge at **65%**, and if you sail past both, your saved focus note is re-injected right after the blind **~83%** compact fires. Compaction becomes a deliberate act at a moment you choose, with focus preserved. All three thresholds are configurable, including the auto-fire itself.
 
 ## What it does
 
 - **Detects with the machine, not the model.** A thin statusline relay records the live `used_percentage` on every refresh. No tokens spent, no daemon, no resident memory.
-- **Two active nudges, never silent.** At 50% it tells Claude to start heading for a clean stopping point and propose `/compact` with a drafted focus message, calmly, since there's still runway. At 65% it insists on the nearest decent stopping point now. The second nudge is the backstop for when no clean boundary appeared in between. Every other prompt: silence.
+- **Speaks exactly twice, and neither nudge is optional.** At 50% Claude writes a focus snapshot and proposes `/compact` with a drafted focus message, timed to the nearest decent stopping point. At 65% it insists again: one nudge plus one insurance, because past both the blind auto-compact fires. Every other prompt: silence.
 - **Carries its own judgment.** A bundled `boundary-check` skill holds the decision table: compact after research, after a milestone, after a dead end; never mid-implementation. What survives a compact, what dies, and how to phrase the focus message.
 - **Saves you from the blind case.** Each nudge has Claude snapshot the current focus to disk. If the built-in auto-compact fires anyway (it cannot take a focus message), the snapshot is auto-injected right after, so the fresh context wakes up knowing what it was doing.
 - **Re-arms itself.** Once a compact drops usage back down, the thresholds reset for the next fill-up. No counters to clear, nothing to remember.
@@ -52,11 +52,12 @@ Restart Claude Code once so the hooks load.
 
 | Env var | Default | Meaning |
 |---|---|---|
-| `CS_NOTICE_PCT` | `50` | First nudge: compact if at a boundary |
-| `CS_URGENT_PCT` | `65` | Second nudge: nearest stopping point |
+| `CS_NOTICE_PCT` | `50` | First nudge: propose `/compact` at the nearest decent stopping point |
+| `CS_URGENT_PCT` | `65` | Insurance nudge: propose now |
+| `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | unset (≈83) | Claude Code's own blind auto-fire; can only be lowered (e.g. `80`). The nudges quote whatever value is armed |
 | `COMPACT_SENSE_WRAP` | `ccstatusline` | The real statusline to pipe through |
 
-Auto-compact itself stays untouched at ~83% as the final safety net.
+The blind auto-compact remains the final safety net, at ~83% or wherever you lower it to.
 
 If you also run the everything-claude-code plugin, silence its blind tool-call counter so there is only one voice:
 

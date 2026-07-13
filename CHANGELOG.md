@@ -1,12 +1,9 @@
 # Changelog
 
-## [0.2.0] — 2026-07-13
-### Changed
-- **No silent treatment at any threshold** (design fix). The 50% notice no longer tells the model to
-  "continue silently mid-implementation" — it now always prompts, calmly, to start heading for a clean
-  stopping point and propose `/compact` (there is still runway). The 65% urgent stays the firmer second
-  nudge and is the backstop for when no clean boundary appeared between 50 and 65, or the first nudge
-  slipped by. `nudge.py` messages and the `boundary-check` skill both updated to match.
+## [0.1.1] — 2026-07-11
+
+- **The 50% nudge is never silent.** Field feedback: "it can't be silent at 50% — two nudges, one plus one insurance, because past both the auto-compact fires." The notice nudge previously allowed Claude to skip the proposal mid-implementation; now BOTH nudges always end with a `/compact` proposal — the notice one timed to the nearest decent stopping point, the urgent one immediate. Nudge texts + `boundary-check` skill updated; tests pin the never-silent contract.
+- **Auto-fire threshold is quoted live, not hardcoded.** Nudges now read `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` (Claude Code's own env var for lowering the blind auto-compact, verified in CLI 2.1.206) and quote whatever value is armed instead of a hardcoded "~83%".
 
 ## [0.1.0] — 2026-07-11
 

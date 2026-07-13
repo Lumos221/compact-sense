@@ -1,6 +1,6 @@
 {
   "name": "compact-sense",
-  "version": "0.2.0",
+  "version": "0.1.1",
   "description": "Context-aware strategic compaction: watches real context usage via the statusline (zero token cost), nudges a deliberate /compact with a focus message at two thresholds, and re-injects your saved focus note if the blind auto-compact fires first.",
   "author": { "name": "Lumos" }
 }

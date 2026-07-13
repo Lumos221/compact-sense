@@ -5,7 +5,7 @@ description: Judge whether NOW is a good moment to /compact — invoked when a c
 
 # Boundary check — compact on purpose, not blind
 
-You are here because the context window crossed a threshold (the nudge line carries the current % and the snapshot path). Auto-compact fires near 83% with a generic summary and no focus message; the goal is to compact BEFORE that, at a moment chosen deliberately, with focus preserved.
+You are here because the context window crossed a threshold (the nudge line carries the current %, the auto-fire threshold, and the snapshot path). The blind auto-compact produces a generic summary with no focus message; the goal is to compact BEFORE it, at a moment chosen deliberately, with focus preserved.
 
 ## 1 · Judge the moment
 
@@ -15,7 +15,7 @@ You are here because the context window crossed a threshold (the nudge line carr
 | Milestone or phase just completed | Yes |
 | Debugging trail closed, or an approach abandoned | Yes — dead-end reasoning is pure weight |
 | Switching to an unrelated task | Yes |
-| Mid-implementation, partial state in flight | Never silent. Notice (50%): finish the current edit, then propose a wrap-up, no rush. Urgent (65%): reach the nearest decent stopping point, then propose |
+| Mid-implementation, partial state in flight | Still propose — timed: name the nearest decent stopping point (end of the current step) and propose compacting there. Urgent threshold: stop at once and propose now |
 
 What survives a compact: files on disk, git state, memory files, CLAUDE.md, task lists. What dies: your reasoning, file contents you read, verbally stated nuances. Anything needed afterwards must be ON DISK before compacting — that is what the snapshot is for.
 
@@ -31,4 +31,4 @@ End your reply with one short paragraph: the current %, whether this is a bounda
 /compact <one sentence: what to focus on next + what must be kept>
 ```
 
-Both thresholds always end with a proposal. Never go silent. At the **notice** threshold (50%) you have runway: bring the current thread to a clean point, no rush, then propose. At the **urgent** threshold (65%) stop at the nearest decent point now; a decent stopping point beats a perfect one. Two nudges by design: the second is the backstop in case no clean boundary appeared between 50 and 65, or the first one slipped by.
+At BOTH thresholds, always end with a proposal — never silence. The notice threshold sets the timing: if genuinely mid-flight, the proposal names the nearest decent stopping point and asks to compact there. The urgent threshold is the insurance nudge: propose immediately; a decent stopping point beats a perfect boundary, because past it the blind auto-compact fires (the nudge line carries the armed threshold).
